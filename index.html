@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Priyanka B Sheelavantar — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Priyanka B Sheelavantar — Software Engineer (BE CSE, graduating 2025)"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg1: #0f172a;
+        --bg2: #020617;
+        --accent1: #34d399;
+        --accent2: #3b82f6;
+        --text-muted: #9ca3af;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --border: rgba(255, 255, 255, 0.1);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Inter, sans-serif;
+        background: linear-gradient(180deg, var(--bg1), var(--bg2));
+        color: #fff;
+        line-height: 1.6;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-weight: 700;
+      }
+
+      /* Header */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .brand span {
+        font-size: 14px;
+        color: var(--text-muted);
+        display: block;
+      }
+      nav {
+        display: flex;
+        gap: 20px;
+      }
+      nav a {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+      nav a:hover {
+        color: #fff;
+      }
+      .hire-btn {
+        background: linear-gradient(to right, var(--accent1), var(--accent2));
+        padding: 8px 16px;
+        border-radius: 8px;
+        color: #000;
+        font-weight: 600;
+      }
+
+      /* Sections */
+      section {
+        max-width: 1100px;
+        margin: 60px auto;
+        padding: 0 20px;
+      }
+      section h3 {
+        font-size: 26px;
+        margin-bottom: 20px;
+      }
+
+      /* Hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        align-items: center;
+        gap: 40px;
+      }
+      .hero h1 {
+        font-size: 40px;
+        line-height: 1.2;
+      }
+      .hero h2 {
+        font-size: 18px;
+        color: var(--accent2);
+        margin: 10px 0;
+      }
+      .hero p {
+        color: var(--text-muted);
+        margin: 20px 0;
+      }
+      .pills {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        background: var(--card-bg);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 14px;
+        color: var(--accent1);
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .btn.primary {
+        background: linear-gradient(to right, var(--accent1), var(--accent2));
+        color: #000;
+      }
+      .btn.secondary {
+        background: #1e293b;
+        color: #fff;
+      }
+      .hero img {
+        width: 240px;
+        height: 240px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid var(--border);
+      }
+
+      /* Cards */
+      .card {
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+
+      /* Skills */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+      }
+      .skill-card {
+        background: var(--card-bg);
+        padding: 14px;
+        border-radius: 10px;
+      }
+      .skill-card h4 {
+        margin-bottom: 8px;
+        color: var(--accent1);
+      }
+
+      /* Projects */
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+      .project {
+        background: var(--card-bg);
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      .project img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+      .project h4 {
+        margin: 8px 0;
+      }
+      .tech {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+
+      /* Experience */
+      .exp {
+        background: var(--card-bg);
+        padding: 14px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+      }
+      .exp strong {
+        color: var(--accent2);
+      }
+      .meta {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      /* Contact */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      form label {
+        display: block;
+        margin: 10px 0 4px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+      button {
+        margin-top: 10px;
+        background: linear-gradient(to right, var(--accent1), var(--accent2));
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .socials a {
+        margin-right: 12px;
+        color: var(--accent2);
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero img {
+          margin: auto;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        Priyanka B Sheelavantar <span>Software Engineer</span>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="mailto:priyankabs2028@gmail.com" class="hire-btn">Hire Me</a>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="pills">
+          <span class="pill">Java</span>
+          <span class="pill">Spring Boot</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">Cloud Native</span>
+        </div>
+        <h1>Hi, I'm Priyanka B Sheelavantar</h1>
+        <h2>Aspiring Software Engineer passionate about Backend development</h2>
+        <div class="cta">
+          <a
+            href="https://drive.google.com/file/d/1VuAIX6o0u0K-Cc-JzGCsk-imJhbjckhO/view?usp=drive_link"
+            class="btn primary">Download Resume</a
+          >
+          <a href="#projects" class="btn secondary">See My Work</a>
+        </div>
+      </div>
+      <img src="https://github.com/Priyanka-B-S.png" alt="Priyanka portrait" />
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h3>About Me</h3>
+      <div class="card">
+        <p>
+          I am a Computer Science undergraduate (BE, graduating 2025) with a
+          strong foundation in OOP, DSA, and backend engineering. Experienced
+          with CI/CD pipelines, containerization, and AWS deployments.
+          Passionate about building scalable backend systems and cloud-native
+          applications.
+        </p>
+        <p>
+          <strong>Education:</strong> KNS Institute of Technology — BE, CSE
+          (2021–2025) | CGPA: 9.09
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h3>Skills</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>Languages</h4>
+          Java, SQL, JDBC, Hibernate
+        </div>
+        <div class="skill-card">
+          <h4>Frameworks</h4>
+          Spring Core, Spring Boot, Maven
+        </div>
+        <div class="skill-card">
+          <h4>Cloud & DevOps</h4>
+          AWS, Docker, Kubernetes, Jenkins
+        </div>
+        <div class="skill-card">
+          <h4>Frontend</h4>
+          HTML, CSS, JavaScript, Angular
+        </div>
+        <div class="skill-card">
+          <h4>Concepts</h4>
+          OOP, SOLID, DSA, Agile
+        </div>
+        <div class="skill-card">
+          <h4>Soft Skills</h4>
+          Problem Solving, Teamwork, Adaptability
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h3>Projects</h3>
+      <div class="projects">
+        <div class="project">
+          <img
+            src="https://www.istockphoto.com/photo/the-concept-of-team-analysis-gm2189485241-607938466?utm_campaign=srp_photos_bottom&utm_content=https%3A%2F%2Funsplash.com%2Fs%2Fphotos%2Fhrms&utm_medium=affiliate&utm_source=unsplash&utm_term=hrms%3A%3Ano-top-affiliates%3Av1.1"
+            alt="HRMS Project"
+          />
+          <h4>Human Resource Management System</h4>
+          <div class="tech">Java • Spring Boot • Angular • PostgreSQL</div>
+          <p>
+            Microservices-based HRMS platform with secured REST APIs and CI/CD
+            pipelines.
+          </p>
+          <a href="#" class="btn secondary">View Repo</a>
+        </div>
+        <div class="project">
+          <img
+            src="https://images.unsplash.com/photo-1533421644343-45b606745fb1?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="ATM Project"
+          />
+          <h4>ATM Database Management System</h4>
+          <div class="tech">HTML • CSS • PHP • MySQL</div>
+          <p>
+            Secure ATM system backend with transaction validation and data
+            integrity.
+          </p>
+          <a
+            href="https://github.com/Priyanka-B-S/ATM_Database_Management_System"
+            class="btn secondary"
+            >View Repo</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h3>Experience</h3>
+      <div class="exp">
+        <strong>AI-DevOps Intern — Rooman Technologies</strong>
+        <div class="meta">Oct 2024 – Mar 2025 | Bengaluru</div>
+        <p>
+          Worked on CI/CD pipelines using Jenkins and Docker. Built
+          microservices with Kubernetes and AWS.
+        </p>
+      </div>
+      <div class="exp">
+        <strong>Android Developer — Indian Tech Keys</strong>
+        <div class="meta">Oct 2022 – Nov 2022 | Bengaluru</div>
+        <p>
+          Developed Android apps with MIT App Inventor, improving UI
+          responsiveness and UX.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h3>Contact</h3>
+      <div class="contact-grid">
+        <div>
+          <p>
+            Open to opportunities in backend/cloud engineering and DevOps. Let’s
+            connect!
+          </p>
+          <form>
+            <label>Name</label>
+            <input type="text" placeholder="Your name" required />
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" required />
+            <label>Message</label>
+            <textarea
+              rows="4"
+              placeholder="Your message..."
+              required
+            ></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+        <div class="card">
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:priyankabs2028@gmail.com"
+              >priyankabs2028@gmail.com</a
+            >
+          </p>
+          <p>
+            <strong>LinkedIn:</strong>
+            <a href="https://www.linkedin.com/in/priyanka-b-sheelavantar"
+              >/in/priyanka-b-sheelavantar</a
+            >
+          </p>
+          <p>
+            <strong>GitHub:</strong>
+            <a href="https://github.com/Priyanka-B-S">/Priyanka-B-S</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2025 Priyanka B Sheelavantar — Built with ❤️</footer>
+  </body>
+</html>
